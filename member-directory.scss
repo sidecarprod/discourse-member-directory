@@ -1,0 +1,204 @@
+// Member Directory Plugin Styles
+
+.member-directory {
+  padding: 1.5rem 0;
+}
+
+// Search bar
+.member-directory-search {
+  position: relative;
+  margin-bottom: 2rem;
+  max-width: 400px;
+
+  .member-directory-search-input {
+    width: 100%;
+    padding: 0.6rem 1rem 0.6rem 2.5rem;
+    border: 1px solid var(--primary-low);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background: var(--secondary);
+    color: var(--primary);
+
+    &:focus {
+      outline: none;
+      border-color: var(--tertiary);
+    }
+  }
+
+  .d-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-medium);
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+// Card grid
+.member-card-grid {
+  display: grid;
+  gap: 1.25rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+// Individual card
+.member-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  background: var(--secondary);
+  border: 1px solid var(--primary-low);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--primary);
+  transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    border-color: var(--tertiary-low);
+    text-decoration: none;
+    color: var(--primary);
+  }
+}
+
+// Avatar
+.member-card-avatar {
+  margin-bottom: 1rem;
+
+  img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-low);
+  }
+}
+
+// Card body
+.member-card-body {
+  flex: 1;
+  width: 100%;
+}
+
+.member-card-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.member-card-username {
+  font-size: 0.85rem;
+  color: var(--primary-medium);
+  margin-bottom: 0.4rem;
+}
+
+.member-card-title {
+  font-size: 0.8rem;
+  color: var(--tertiary);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.member-card-bio {
+  font-size: 0.82rem;
+  color: var(--primary-medium);
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.member-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--primary-medium);
+  margin-top: 0.35rem;
+
+  .d-icon {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  a {
+    color: var(--tertiary);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Stats row at bottom of card
+.member-card-stats {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--primary-low);
+  width: 100%;
+}
+
+.member-card-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .stat-value {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--primary-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+// Loading state
+.member-directory-loading {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 0;
+}
+
+// Load more button
+.member-directory-load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+// Empty state
+.member-directory-empty {
+  text-align: center;
+  padding: 4rem 0;
+  color: var(--primary-medium);
+}
