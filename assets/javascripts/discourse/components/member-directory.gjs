@@ -5,10 +5,7 @@ import { tracked } from "@glimmer/tracking";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import dIcon from "discourse-common/helpers/d-icon";
-import routeAction from "discourse/helpers/route-action";
-import i18n from "discourse-common/helpers/i18n";
 import { on } from "@ember/modifier";
-import { fn } from "@ember/helper";
 
 export default class MemberDirectory extends Component {
   @service currentUser;
@@ -18,17 +15,11 @@ export default class MemberDirectory extends Component {
   @tracked loading = true;
   @tracked page = 0;
   @tracked canLoadMore = true;
-  @tracked order = "days_visited";
-  @tracked asc = false;
   @tracked searchTerm = "";
 
   constructor() {
     super(...arguments);
     this.loadMembers();
-  }
-
-  get settings() {
-    return this.siteSettings;
   }
 
   get showName() {
@@ -79,6 +70,15 @@ export default class MemberDirectory extends Component {
     return `grid-template-columns: repeat(${this.cardsPerRow}, 1fr);`;
   }
 
+  get hasStats() {
+    return (
+      this.showPostCount ||
+      this.showLikesReceived ||
+      this.showJoinDate ||
+      this.showLastSeen
+    );
+  }
+
   async loadMembers(reset = false) {
     if (reset) {
       this.page = 0;
@@ -86,7 +86,9 @@ export default class MemberDirectory extends Component {
       this.canLoadMore = true;
     }
 
-    if (!this.canLoadMore) return;
+    if (!this.canLoadMore) {
+      return;
+    }
 
     this.loading = true;
 
@@ -94,8 +96,8 @@ export default class MemberDirectory extends Component {
       const result = await ajax("/directory_items.json", {
         data: {
           period: "all",
-          order: this.order,
-          asc: this.asc,
+          order: "days_visited",
+          asc: false,
           page: this.page,
           name: this.searchTerm || undefined,
         },
@@ -106,11 +108,12 @@ export default class MemberDirectory extends Component {
         post_count: item.post_count,
         likes_received: item.likes_received,
         days_visited: item.days_visited,
-        topics_entered: item.topics_entered,
-        topic_count: item.topic_count,
       }));
 
-      if (this.siteSettings.member_directory_hide_current_user && this.currentUser) {
+      if (
+        this.siteSettings.member_directory_hide_current_user &&
+        this.currentUser
+      ) {
         newMembers = newMembers.filter(
           (m) => m.username !== this.currentUser.username
         );
@@ -127,7 +130,7 @@ export default class MemberDirectory extends Component {
   }
 
   @action
-  async search(event) {
+  async onSearch(event) {
     this.searchTerm = event.target.value;
     await this.loadMembers(true);
   }
@@ -137,15 +140,17 @@ export default class MemberDirectory extends Component {
     await this.loadMembers();
   }
 
-  @action
   avatarUrl(user) {
-    if (!user.avatar_template) return "/images/avatar.png";
+    if (!user.avatar_template) {
+      return "/images/avatar.png";
+    }
     return user.avatar_template.replace("{size}", "120");
   }
 
-  @action
   formatDate(dateStr) {
-    if (!dateStr) return "";
+    if (!dateStr) {
+      return "";
+    }
     return new Date(dateStr).toLocaleDateString(undefined, {
       year: "numeric",
       month: "short",
@@ -156,18 +161,18 @@ export default class MemberDirectory extends Component {
   <template>
     <div class="member-directory">
       <div class="member-directory-search">
+        {{dIcon "search"}}
         <input
           type="text"
           placeholder="Search members..."
           class="member-directory-search-input"
-          {{on "input" this.search}}
+          {{on "input" this.onSearch}}
         />
-        {{dIcon "search"}}
       </div>
 
       {{#if this.loading}}
         <div class="member-directory-loading">
-          <div class="spinner"></div>
+          <div class="spinner large"></div>
         </div>
       {{else if this.members.length}}
         <div class="member-card-grid" style={{this.gridStyle}}>
@@ -183,37 +188,32 @@ export default class MemberDirectory extends Component {
 
               <div class="member-card-body">
                 {{#if this.showName}}
-                  <div class="member-card-name">
-                    {{member.name}}
-                  </div>
+                  {{#if member.name}}
+                    <div class="member-card-name">{{member.name}}</div>
+                  {{/if}}
                 {{/if}}
 
                 {{#if this.showUsername}}
-                  <div class="member-card-username">
-                    @{{member.username}}
-                  </div>
+                  <div class="member-card-username">@{{member.username}}</div>
                 {{/if}}
 
                 {{#if this.showTitle}}
                   {{#if member.title}}
-                    <div class="member-card-title">
-                      {{member.title}}
-                    </div>
+                    <div class="member-card-title">{{member.title}}</div>
                   {{/if}}
                 {{/if}}
 
                 {{#if this.showBio}}
                   {{#if member.bio_excerpt}}
-                    <div class="member-card-bio">
-                      {{member.bio_excerpt}}
-                    </div>
+                    <div class="member-card-bio">{{member.bio_excerpt}}</div>
                   {{/if}}
                 {{/if}}
 
                 {{#if this.showLocation}}
                   {{#if member.location}}
                     <div class="member-card-meta">
-                      {{dIcon "map-marker-alt"}} {{member.location}}
+                      {{dIcon "map-marker-alt"}}
+                      <span>{{member.location}}</span>
                     </div>
                   {{/if}}
                 {{/if}}
@@ -222,15 +222,17 @@ export default class MemberDirectory extends Component {
                   {{#if member.website}}
                     <div class="member-card-meta">
                       {{dIcon "globe"}}
-                      <a href={{member.website}} target="_blank" rel="noopener noreferrer">
-                        {{member.website_name}}
-                      </a>
+                      <a
+                        href={{member.website}}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >{{member.website_name}}</a>
                     </div>
                   {{/if}}
                 {{/if}}
               </div>
 
-              {{#if (or this.showPostCount this.showLikesReceived this.showJoinDate this.showLastSeen)}}
+              {{#if this.hasStats}}
                 <div class="member-card-stats">
                   {{#if this.showPostCount}}
                     <div class="member-card-stat">
@@ -270,7 +272,6 @@ export default class MemberDirectory extends Component {
             <button
               class="btn btn-default"
               {{on "click" this.loadMore}}
-              disabled={{this.loading}}
             >
               Load More Members
             </button>
