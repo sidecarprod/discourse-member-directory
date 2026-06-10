@@ -1,0 +1,62 @@
+plugins:
+  member_directory_show_name:
+    default: true
+    type: bool
+    client: true
+
+  member_directory_show_username:
+    default: true
+    type: bool
+    client: true
+
+  member_directory_show_title:
+    default: true
+    type: bool
+    client: true
+
+  member_directory_show_bio:
+    default: false
+    type: bool
+    client: true
+
+  member_directory_show_location:
+    default: true
+    type: bool
+    client: true
+
+  member_directory_show_website:
+    default: false
+    type: bool
+    client: true
+
+  member_directory_show_post_count:
+    default: false
+    type: bool
+    client: true
+
+  member_directory_show_likes_received:
+    default: false
+    type: bool
+    client: true
+
+  member_directory_show_join_date:
+    default: false
+    type: bool
+    client: true
+
+  member_directory_show_last_seen:
+    default: false
+    type: bool
+    client: true
+
+  member_directory_cards_per_row:
+    default: 4
+    type: integer
+    min: 2
+    max: 6
+    client: true
+
+  member_directory_hide_current_user:
+    default: false
+    type: bool
+    client: true
